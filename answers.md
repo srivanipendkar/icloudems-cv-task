@@ -12,10 +12,4 @@ Keep a track "alive" for a short grace period (a few seconds) after it disappear
 
 Flag it rather than silently skip it — dropping frames silently loses coverage and hides what's likely a hardware problem (dirty lens, focus drift, bad exposure). Tag the room's output as lower-confidence using a blur score (e.g. variance of Laplacian) and keep running detection anyway, since coarse presence/motion often still works even on blurry frames. If the blur persists over a sustained window (e.g. most frames over several minutes), raise a maintenance alert to IT/facilities, since that pattern usually indicates a camera fault rather than normal motion blur from people moving.
 
----
 
-### Known limitations (be ready to say these out loud in the demo)
-- Two people crossing paths or standing close together can cause box overlap or an ID swap — proper fix needs appearance-based re-identification (DeepSORT/StrongSORT), out of scope for this build.
-- The seated/standing heuristic (bounding-box aspect ratio) is camera-angle dependent — a side-on chair looks different from a top-down one, and it can misfire on unusual poses (crouching, bending).
-- "Talking" is not directly detected — the blue/red activity coloring is a motion-in-bounding-box proxy, not lip/mouth tracking, so it can't distinguish talking from other small movements like fidgeting.
-- Entry/exit line crossing can flicker if someone lingers exactly on the line — not currently debounced.
